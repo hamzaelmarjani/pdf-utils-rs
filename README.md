@@ -22,7 +22,7 @@ Add this to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-pdf_utils = "0.1.0"
+pdf_utils = "0.1.1"
 ```
 
 ## Usage
