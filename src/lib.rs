@@ -110,23 +110,21 @@ mod tests {
     #[test]
     fn test_combine() -> anyhow::Result<()> {
         let utils = PDFUtils::new();
-        let output = utils.combine(
-            vec![
-                "tests_data/combo-1.pdf".to_string(),
-                "tests_data/combo-2.pdf".to_string(),
-            ],
-            None,
-        )?;
+        let files = vec![
+            "tests_data/to-combine-1.pdf".to_string(),
+            "tests_data/to-combine-2.pdf".to_string(),
+        ];
+        let output = utils.combine(files.clone(), None)?;
         assert!(fs::metadata(&output)?.is_file());
         let doc = LoDocument::load(&output)?;
-        assert_eq!(doc.get_pages().len(), 5);
+        assert_eq!(doc.get_pages().len(), files.len());
         Ok(())
     }
 
     #[test]
     fn test_split() -> anyhow::Result<()> {
         let utils = PDFUtils::new();
-        let pages = utils.split("tests_data/main-rev.pdf".to_string())?;
+        let pages = utils.split("tests_data/to-split.pdf".to_string())?;
         assert!(!pages.is_empty());
         Ok(())
     }
@@ -134,9 +132,9 @@ mod tests {
     #[test]
     fn test_compress() -> anyhow::Result<()> {
         let utils = PDFUtils::new();
-        let input = "tests_data/main.pdf";
+        let input = "tests_data/to-compress.pdf";
         let input_size = fs::metadata(input)?.len();
-        let output = utils.compress(input.to_string(), 0.5)?;
+        let output = utils.compress(input.to_string(), 0.8)?;
         assert!(fs::metadata(&output)?.is_file());
         assert!(fs::metadata(&output)?.len() < input_size);
         Ok(())
@@ -145,7 +143,7 @@ mod tests {
     #[test]
     fn test_convert_text() -> anyhow::Result<()> {
         let utils = PDFUtils::new();
-        let output = utils.convert_to_pdf("tests_data/main.jpeg".to_string())?;
+        let output = utils.convert_to_pdf("tests_data/to-pdf.png".to_string())?;
         assert!(fs::metadata(&output)?.is_file());
         let doc = LoDocument::load(&output)?;
         assert_eq!(doc.get_pages().len(), 1);
@@ -156,7 +154,7 @@ mod tests {
     fn test_reverse_text() -> anyhow::Result<()> {
         let utils = PDFUtils::new();
         let output =
-            utils.reverse_from_pdf("tests_data/main-rev.pdf".to_string(), "jpeg".to_string())?;
+            utils.reverse_from_pdf("tests_data/to-image.pdf".to_string(), "jpeg".to_string())?;
         assert!(fs::metadata(&output)?.len() > 0);
         Ok(())
     }
