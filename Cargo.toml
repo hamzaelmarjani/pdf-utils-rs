@@ -1,6 +1,11 @@
 [package]
 name = "pdf_utils"
-version = "0.1.1"
+version = "0.1.2"
+authors = ["Hamza El Marjani <hamzaelmarjani@gmail.com>"]
+description = "A Rust library to combine, split, compress, convert, and reverse PDFs — all in one clean API. Supports txt, images, and HTML to PDF conversion, plus PDF to text/HTML/image extraction. Cross-platform (macOS, Windows, Linux). No fluff, just a solid PDF toolbox."
+license = "MIT"
+repository = "https://github.com/hamzaelmarjani/pdf-utils-rs"
+readme = "README.md"
 edition = "2024"
 
 [dependencies]
